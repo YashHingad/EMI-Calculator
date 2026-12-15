@@ -8,3 +8,161 @@ body {
   min-height: 100vh;
   font-family: Arial, sans-serif;
 }
+
+
+:root {
+  font-family: Arial, sans-serif;
+  color: #1f2937;
+  background: #f5f7fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.emi-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+
+.emi-hero {
+  max-width: 650px;
+  margin: 0 auto 36px;
+  text-align: center;
+}
+
+.emi-hero h1 {
+  font-size: 36px;
+  margin: 10px 0;
+}
+
+.emi-hero p {
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.emi-calculator {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  padding: 30px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+}
+
+.emi-panel-heading,
+.emi-control-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.emi-panel-heading h2 {
+  margin: 0 0 6px;
+}
+
+.emi-panel-heading p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.emi-panel-heading button {
+  padding: 8px 15px;
+  border: 1px solid #dbe3ef;
+  border-radius: 8px;
+  background: #fff;
+  color: #2563eb;
+  cursor: pointer;
+}
+
+.emi-control {
+  margin-top: 30px;
+}
+
+.emi-control-heading label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.emi-control-heading input {
+  width: 135px;
+  padding: 9px;
+  border: 1px solid #dbe3ef;
+  border-radius: 8px;
+  text-align: right;
+}
+
+.emi-control input[type="range"] {
+  width: 100%;
+  margin-top: 20px;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+.emi-results-panel {
+  padding: 24px;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.emi-results-panel > p {
+  color: #64748b;
+}
+
+.emi-results-panel h2 {
+  color: #1d4ed8;
+  font-size: 32px;
+}
+
+.emi-summary {
+  margin-top: 24px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.emi-summary > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.emi-summary span {
+  color: #64748b;
+}
+
+.emi-error {
+  color: #dc2626;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .emi-calculator {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .emi-page {
+    padding: 30px 16px;
+  }
+
+  .emi-hero h1 {
+    font-size: 28px;
+  }
+}
