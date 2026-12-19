@@ -41,9 +41,9 @@ For a reducing-balance loan:
 - `r`: monthly interest rate (annual rate / 12 / 100)
 - `n`: number of monthly instalments
 
-- <img width="886" height="1867" alt="screenshot" src="https://github.com/user-attachments/assets/80b57789-9602-4d60-ad03-1c5d60b026b4" />
-
-
 For a 0% interest rate, EMI is principal divided by the number of months.
 
 > This calculator provides an estimate. Lender fees, payment dates, and rounding rules can change the final repayment amount.
+
+- <img width="886" height="1867" alt="screenshot" src="https://github.com/user-attachments/assets/80b57789-9602-4d60-ad03-1c5d60b026b4" />
+
