@@ -95,19 +95,38 @@ function App() {
   const rate = Number(values.rate);
   const tenure = Number(values.tenure);
 
-  const isValid =
-    values.amount !== "" &&
-    values.rate !== "" &&
-    values.tenure !== "" &&
-    Number.isFinite(amount) &&
-    Number.isFinite(rate) &&
-    Number.isFinite(tenure) &&
-    amount >= 10000 &&
-    amount <= 100000000 &&
-    rate >= 0 &&
-    rate <= 30 &&
-    tenure >= 1 &&
-    tenure <= 30;
+  const validationErrors = {
+    amount:
+      values.amount === ""
+        ? "Loan amount is required."
+        : !Number.isFinite(amount)
+          ? "Enter a valid loan amount."
+          : amount < 10000 || amount > 100000000
+            ? "Loan amount must be between ₹10,000 and ₹10 Cr."
+            : "",
+
+    rate:
+      values.rate === ""
+        ? "Interest rate is required."
+        : !Number.isFinite(rate)
+          ? "Enter a valid interest rate."
+          : rate < 0 || rate > 30
+            ? "Interest rate must be between 0% and 30%."
+            : "",
+
+    tenure:
+      values.tenure === ""
+        ? "Loan tenure is required."
+        : !Number.isFinite(tenure)
+          ? "Enter a valid loan tenure."
+          : tenure < 1 || tenure > 30
+            ? "Loan tenure must be between 1 and 30 years."
+            : "",
+  };
+
+  const isValid = Object.values(validationErrors).every(
+    (error) => error === "",
+  );
 
   const result = useMemo(() => {
     if (!isValid) return null;
@@ -214,15 +233,13 @@ function App() {
                 onChange={(e) => updateValue(control.name, e.target.value)}
                 aria-label={`${control.label} slider`}
               />
+
+              {validationErrors[control.name] && (
+                <p className="emi-error">{validationErrors[control.name]}</p>
+              )}
             </div>
           ))}
 
-          {!isValid && (
-            <p className="emi-error">
-              Enter a valid loan amount (₹10,000–₹10 Cr), interest rate (0–30%)
-              and tenure (1–30 years).
-            </p>
-          )}
         </div>
 
         <div className="emi-results-panel">
