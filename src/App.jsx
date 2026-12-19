@@ -1,15 +1,15 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo } from "react";
 
 const initialValues = {
-  amount: '1000000',
-  rate: '9',
-  tenure: '5',
+  amount: "1000000",
+  rate: "9",
+  tenure: "5",
 };
 
 const formatINR = (value) =>
-  new Intl.NumberFormat('en-IN', {
-    style: 'currency',
-    currency: 'INR',
+  new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
     maximumFractionDigits: 0,
   }).format(value);
 
@@ -20,6 +20,7 @@ const calculateEmi = (principal, annualRate, years) => {
   if (monthlyRate === 0) {
     return {
       emi: principal / months,
+      principal,
       totalPayment: principal,
       totalInterest: 0,
     };
@@ -31,10 +32,61 @@ const calculateEmi = (principal, annualRate, years) => {
 
   return {
     emi,
+    principal,
     totalPayment,
     totalInterest: totalPayment - principal,
   };
 };
+
+function PaymentBreakdown({ principal, interest }) {
+  const total = principal + interest;
+
+  if (total <= 0) return null;
+
+  const principalPercentage = (principal / total) * 100;
+  const interestPercentage = (interest / total) * 100;
+
+  return (
+    <div className="emi-chart-section">
+      <h3>Payment Breakdown</h3>
+
+      <div className="emi-chart-content">
+        <div
+          className="emi-donut"
+          style={{
+            background: `conic-gradient(
+              #2563eb 0% ${principalPercentage}%,
+              #f59e0b ${principalPercentage}% 100%
+            )`,
+          }}
+        >
+          <div className="emi-donut-center">
+            <span>Total Payment</span>
+            <strong>{formatINR(total)}</strong>
+          </div>
+        </div>
+
+        <div className="emi-chart-legend">
+          <div className="emi-legend-item">
+            <span className="emi-legend-dot principal-dot" />
+            <div>
+              <span>Principal ({principalPercentage.toFixed(1)}%)</span>
+              <strong>{formatINR(principal)}</strong>
+            </div>
+          </div>
+
+          <div className="emi-legend-item">
+            <span className="emi-legend-dot interest-dot" />
+            <div>
+              <span>Interest ({interestPercentage.toFixed(1)}%)</span>
+              <strong>{formatINR(interest)}</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function App() {
   const [values, setValues] = useState(initialValues);
@@ -44,9 +96,9 @@ function App() {
   const tenure = Number(values.tenure);
 
   const isValid =
-    values.amount !== '' &&
-    values.rate !== '' &&
-    values.tenure !== '' &&
+    values.amount !== "" &&
+    values.rate !== "" &&
+    values.tenure !== "" &&
     Number.isFinite(amount) &&
     Number.isFinite(rate) &&
     Number.isFinite(tenure) &&
@@ -76,24 +128,24 @@ function App() {
 
   const controls = [
     {
-      name: 'amount',
-      label: 'Loan Amount',
+      name: "amount",
+      label: "Loan Amount",
       min: 10000,
       max: 100000000,
       step: 10000,
       display: formatINR(amount || 0),
     },
     {
-      name: 'rate',
-      label: 'Interest Rate',
+      name: "rate",
+      label: "Interest Rate",
       min: 0,
       max: 30,
       step: 0.1,
       display: `${values.rate || 0}%`,
     },
     {
-      name: 'tenure',
-      label: 'Loan Tenure',
+      name: "tenure",
+      label: "Loan Tenure",
       min: 1,
       max: 30,
       step: 1,
@@ -107,8 +159,8 @@ function App() {
         <p>PLAN YOUR LOAN</p>
         <h1>Loan EMI Calculator</h1>
         <p>
-          Calculate your monthly loan payments and understand
-          how much interest you will pay over the loan period.
+          Calculate your monthly loan payments and understand how much interest
+          you will pay over the loan period.
         </p>
       </section>
 
@@ -128,26 +180,22 @@ function App() {
           {controls.map((control) => (
             <div className="emi-control" key={control.name}>
               <div className="emi-control-heading">
-                <label htmlFor={`${control.name}-input`}>
-                  {control.label}
-                </label>
+                <label htmlFor={`${control.name}-input`}>{control.label}</label>
 
                 <input
                   id={`${control.name}-input`}
                   type="number"
                   min={control.min}
                   max={
-                    control.name === 'amount'
+                    control.name === "amount"
                       ? 100000000
-                      : control.name === 'rate'
+                      : control.name === "rate"
                         ? 30
                         : 30
                   }
                   step={control.step}
                   value={values[control.name]}
-                  onChange={(e) =>
-                    updateValue(control.name, e.target.value)
-                  }
+                  onChange={(e) => updateValue(control.name, e.target.value)}
                 />
               </div>
 
@@ -160,12 +208,10 @@ function App() {
                   control.max,
                   Math.max(
                     control.min,
-                    Number(values[control.name]) || control.min
-                  )
+                    Number(values[control.name]) || control.min,
+                  ),
                 )}
-                onChange={(e) =>
-                  updateValue(control.name, e.target.value)
-                }
+                onChange={(e) => updateValue(control.name, e.target.value)}
                 aria-label={`${control.label} slider`}
               />
             </div>
@@ -173,8 +219,8 @@ function App() {
 
           {!isValid && (
             <p className="emi-error">
-              Enter a valid loan amount (₹10,000–₹10 Cr),
-              interest rate (0–30%) and tenure (1–30 years).
+              Enter a valid loan amount (₹10,000–₹10 Cr), interest rate (0–30%)
+              and tenure (1–30 years).
             </p>
           )}
         </div>
@@ -182,30 +228,29 @@ function App() {
         <div className="emi-results-panel">
           <p>Your monthly EMI</p>
 
-          <h2>
-            {result ? formatINR(result.emi) : '—'}
-          </h2>
+          <h2>{result ? formatINR(result.emi) : "—"}</h2>
 
           <div className="emi-summary">
             <div>
               <span>Principal Amount</span>
-              <strong>
-                {result ? formatINR(amount) : '—'}
-              </strong>
+              <strong>{result ? formatINR(amount) : "—"}</strong>
             </div>
+
+            {result && (
+              <PaymentBreakdown
+                principal={result.principal}
+                interest={result.totalInterest}
+              />
+            )}
 
             <div>
               <span>Total Interest</span>
-              <strong>
-                {result ? formatINR(result.totalInterest) : '—'}
-              </strong>
+              <strong>{result ? formatINR(result.totalInterest) : "—"}</strong>
             </div>
 
             <div>
               <span>Total Payment</span>
-              <strong>
-                {result ? formatINR(result.totalPayment) : '—'}
-              </strong>
+              <strong>{result ? formatINR(result.totalPayment) : "—"}</strong>
             </div>
           </div>
         </div>
