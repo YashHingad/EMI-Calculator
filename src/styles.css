@@ -261,3 +261,90 @@ input {
 .interest-dot {
   background: #f59e0b;
 }
+
+
+/* Educational Content */
+
+.emi-info {
+  margin-top: 48px;
+}
+
+.emi-info-heading {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 28px;
+}
+
+.emi-info-heading h2,
+.emi-faq h2 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.emi-info-heading p {
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.emi-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.emi-info-card {
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.emi-info-card h3 {
+  font-size: 16px;
+  margin-top: 0;
+}
+
+.emi-info-card p,
+.emi-info-card li {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.emi-info-card ul {
+  padding-left: 18px;
+}
+
+.emi-faq {
+  margin-top: 44px;
+}
+
+.emi-faq details {
+  padding: 18px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.emi-faq summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.emi-faq details p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+.emi-disclaimer {
+  margin-top: 28px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .emi-info-grid {
+    grid-template-columns: 1fr;
+  }
+}

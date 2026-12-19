@@ -239,7 +239,6 @@ function App() {
               )}
             </div>
           ))}
-
         </div>
 
         <div className="emi-results-panel">
@@ -271,6 +270,90 @@ function App() {
             </div>
           </div>
         </div>
+      </section>
+
+      <section className="emi-info">
+        <div className="emi-info-heading">
+          <h2>Understanding Loan EMI</h2>
+          <p>
+            Learn how loan EMIs work and what factors influence your monthly
+            repayments.
+          </p>
+        </div>
+
+        <div className="emi-info-grid">
+          <article className="emi-info-card">
+            <h3>What is EMI?</h3>
+            <p>
+              EMI (Equated Monthly Instalment) is the fixed amount you pay every
+              month towards repaying your loan. It includes both the principal
+              amount and interest.
+            </p>
+          </article>
+
+          <article className="emi-info-card">
+            <h3>Factors Affecting EMI</h3>
+            <ul>
+              <li>Loan amount: Higher loans generally mean higher EMIs.</li>
+              <li>Interest rate: Higher rates increase your EMI.</li>
+              <li>
+                Loan tenure: Longer tenures generally reduce monthly EMIs but
+                increase total interest.
+              </li>
+            </ul>
+          </article>
+
+          <article className="emi-info-card">
+            <h3>How to Use This Calculator</h3>
+            <p>
+              Enter your loan amount, annual interest rate and repayment tenure.
+              Adjust the sliders or input values to instantly view your
+              estimated EMI and payment breakdown.
+            </p>
+          </article>
+        </div>
+
+        <div className="emi-faq">
+          <h2>Frequently Asked Questions</h2>
+
+          <details>
+            <summary>Does a longer loan tenure reduce EMI?</summary>
+            <p>
+              Yes. A longer repayment period generally reduces your monthly EMI,
+              but increases the total interest paid over the loan period.
+            </p>
+          </details>
+
+          <details>
+            <summary>Does the calculator include processing fees?</summary>
+            <p>
+              No. This calculator estimates EMI based on the loan amount, annual
+              interest rate and tenure. Additional charges are not included.
+            </p>
+          </details>
+
+          <details>
+            <summary>Can I calculate EMI at 0% interest?</summary>
+            <p>
+              Yes. Enter 0% as the interest rate to calculate equal monthly
+              repayments without interest.
+            </p>
+          </details>
+
+          <details>
+            <summary>Are the results exact?</summary>
+            <p>
+              The results are estimates. Actual EMI may vary depending on lender
+              policies, fees and repayment terms.
+            </p>
+          </details>
+        </div>
+
+        <p className="emi-disclaimer">
+          Disclaimer: This calculator provides indicative estimates for
+          informational purposes only. Please confirm the final repayment
+          schedule with your lender.
+        </p>
       </section>
     </main>
   );
